@@ -517,10 +517,12 @@ def generate(adw_gtk3, libadwaita_css, adwaita_gtk2, out):
         write(os.path.join(d, "gtk-4.0", "gtk-dark.css"), css4("dark"))
         write(os.path.join(d, "gtk-4.0", "libadwaita-user.css"), libadwaita_user_css())
 
-        # GTK 2
+        # GTK 2 (only while gnome-themes-extra still ships it: NixOS 26.11's
+        # has no Adwaita gtk-2.0, and marks gtk2 itself broken)
         src2 = os.path.join(adwaita_gtk2, "Adwaita" + ("-dark" if mode == "dark" else ""), "gtk-2.0")
-        copytree(src2, os.path.join(d, "gtk-2.0"))
-        write(os.path.join(d, "gtk-2.0", "gtkrc"), gtk2_rc(os.path.join(src2, "gtkrc"), mode, accent))
+        if os.path.isdir(src2):
+            copytree(src2, os.path.join(d, "gtk-2.0"))
+            write(os.path.join(d, "gtk-2.0", "gtkrc"), gtk2_rc(os.path.join(src2, "gtkrc"), mode, accent))
 
 
 def main():
